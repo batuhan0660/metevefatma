@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fatma İçin 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+    header { padding: 60px 20px; }
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+    }
+    .section {
+      margin: 30px auto;
+      max-width: 700px;
+      background: rgba(255,255,255,0.85);
+      padding: 22px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .gallery {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    }
+    .gallery img {
+      width: 170px; height: 170px; object-fit: cover;
+      border-radius: 14px; box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      transition: transform .2s ease;
+    }
+    .gallery img:hover { transform: scale(1.03); }
+    .counter { font-size: 1.2rem; color: #ff4d6d; font-weight: 600; }
+    footer { margin: 50px 0 30px; color: #fff; }
+
+    .heart {
+      position: fixed; width: 20px; height: 20px; background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: float 6s linear forwards;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+    }
+    .heart::before, .heart::after {
+      content: ""; position: absolute; width: 20px; height: 20px;
+      background: #ff4d6d; border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-650px) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fatma İçin Özel Bir Sayfa 💕</h1>
+    <p>Bu site sadece senin için hazırlandı…</p>
+  </header>
+
+  <section class="section">
+    <h2>Hikayemiz</h2>
+    <p>Günlerden bir gün paten sürerken bir sarışın gördüm. İçimden “Bu güzellik de ne böyle?” dedim. O zamanlar küçüktük, bir hanımefendiyle nasıl konuşulur bilmiyorduk. Konuşmaya çekinir, utanırdık. Ama bir şekilde konuştuk ve en yakın arkadaş olduk. 7. sınıftan itibaren samimiyetimiz arttı. Aramızda bazen küçük kırgınlıklar olsa da hep barıştık.  
+    Zamanla ben ona aşık oldum. Onun bakışları beni benden alıyordu. Yanına çıktığımda kalp atışım bile değişiyordu. Günler geçti, daha çok konuşmaya başladık. Uzun uzun sohbet eder, uyurken bile birbirimizi arardık.  
+    Ve 13 Nisan Pazar günü sevgili olduk. O gün hayatımın en mutlu günüydü. Seni çok ama çok seviyorum aşkım, benim her şeyim 💖🫶🏻</p>
+  </section>
+
+  <section class="section">
+    <h2>Fotoğraflarımız 📸</h2>
+    <div class="gallery">
+      <img src="foto1.jpg" alt="Anı 1" />
+      <img src="foto2.jpg" alt="Anı 2" />
+      <img src="foto3.jpg" alt="Anı 3" />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Birlikte Geçirdiğimiz Günler 🌙</h2>
+    <p id="counter" class="counter"></p>
+  </section>
+
+  <section class="section">
+    <h2>Şarkımız 🎶</h2>
+    <iframe style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/4St0HZHB0eRyqLKzEj48LT"
+      width="100%" height="152" frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+  </section>
+
+  <footer>
+    <p>❤️ Seni sonsuza kadar seveceğim ❤️</p>
+  </footer>
+
+  <script>
+    const startDate = new Date("2025-04-13");
+    function updateCounter() {
+      const now = new Date();
+      const diffMs = now - startDate;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+      document.getElementById("counter").textContent =
+        `Birlikte ${days} gün, ${hours} saat, ${minutes} dakikadır mutluyuz 💖`;
+    }
+    updateCounter();
+    setInterval(updateCounter, 60000);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "-20px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 700);
+  </script>
+</body>
+</html>
